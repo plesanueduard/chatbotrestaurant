@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurantul Delicios</title>
+    <link rel="stylesheet" href="index.css" />
+
+    <!-- Stilul original al chatului n8n -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+    <!-- Poți păstra chat.css dacă vrei, dar nu mai e obligatoriu -->
+    <link rel="stylesheet" href="chat.css" />
+  </head>
+
+  <body style="background:#fff8e6; font-family: 'Poppins', sans-serif;">
+    <div id="root"></div>
+    <div id="n8n-chat"></div>
+
+    <!-- 🔽 Chat-ul personalizat -->
+    <script type="module">
+      import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+      createChat({
+        webhookUrl: 'https://edikinge.app.n8n.cloud/webhook/9031c308-ccf4-4f75-9fd9-f21c2db69a14/chat',
+
+        webhookConfig: { method: 'POST', headers: {} },
+        target: '#n8n-chat',
+        mode: 'window',
+        chatInputKey: 'chatInput',
+        chatSessionKey: 'sessionId',
+        loadPreviousSession: true,
+        metadata: {},
+        showWelcomeScreen: false,
+        defaultLanguage: 'en',
+
+        initialMessages: [
+          'Salut! 👋',
+          'Eu sunt Raul Enciu AI, ospătarul tău virtual. Cu ce te pot servi astăzi? 🍽️'
+        ],
+
+        i18n: {
+          en: {
+            title: '🍷 Restaurantul Delicios',
+            subtitle: 'Strigă după ospătarul nostru virtual, Raul Enciu 🤵',
+            footer: '',
+            getStarted: 'Ospătarulee, nu te preface că nu mă vezi!',
+            inputPlaceholder: 'Tastează aici comanda ta... 🍝'
+          }
+        },
+
+        enableStreaming: false,
+
+        /* 🧡 CSS care se aplică direct în shadow DOM */
+        style: `
+          .n8n-chat-container {
+            font-family: 'Poppins', sans-serif;
+            background: #fff8e6;
+            border-radius: 24px;
+            border: 2px solid #ffb199;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+          }
+
+          .n8n-chat-header {
+            background: linear-gradient(135deg, #ff6f61, #ff9b73);
+            color: #fff;
+            font-weight: 600;
+            text-align: center;
+            border-radius: 24px 24px 0 0;
+            padding: 14px;
+          }
+
+          .n8n-chat-header-subtitle {
+            color: #ffece7;
+            font-size: 0.9rem;
+          }
+
+          .n8n-chat-message-bot {
+            background-color: #ffffff;
+            border: 1px solid #ffd6c9;
+            color: #333;
+            border-radius: 18px 18px 18px 0;
+            padding: 10px 14px;
+            box-shadow: 0 2px 5px rgba(255, 111, 97, 0.15);
+          }
+
+          .n8n-chat-message-user {
+            background-color: #ff6f61;
+            color: #fff;
+            border-radius: 18px 18px 0 18px;
+            padding: 10px 14px;
+            font-weight: 500;
+          }
+
+          .n8n-chat-input {
+            border: 2px solid #ffb8a6;
+            border-radius: 20px;
+            background-color: #fff;
+            color: #333;
+            padding: 10px 14px;
+          }
+
+          .n8n-chat-input:focus {
+            border-color: #ff6f61;
+            outline: none;
+          }
+
+          .n8n-chat-send-button {
+            background: linear-gradient(135deg, #ff6f61, #ff9b73);
+            color: #fff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+          }
+
+          .n8n-chat-send-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 111, 97, 0.4);
+          }
+        `
+      });
+    </script>
+  </body>
+</html>
